@@ -1,0 +1,35 @@
+﻿@page "{id:int}"
+@using MovieDirectory.Pages.Movies
+@using static MovieDirectory.Pages.Movies.DetailsModel
+@model DetailsModel
+
+<h1>@Model.Movie?.Title</h1>
+
+<p>@Model.Movie?.Description</p>
+	
+<h3>Actors</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Character</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Movie?.Actors != null)
+        {
+            foreach (var actor in Model.Movie.Actors)
+            {
+                <tr>
+                    <td>@actor.Name</td>
+                    <td>@actor.Character</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+
+
+

@@ -1,0 +1,43 @@
+﻿@page 
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+
+}
+
+<div class="text-center">
+    <h1 class="display-4">My Movie Collection</h1>
+</div>
+
+<table class="table table-striped table-hover mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Rating</th>
+            <th>Genre</th>
+            <th>Movie Detail</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model.Movies.Select((m, i) => new { Movie = m, Index = i }))
+   
+{
+    <tr>
+        <td>@movie.Movie.Title</td>
+        <td>@movie.Movie.Year</td>
+		<td>@movie.Movie.Rating</td>
+		<td>@movie.Movie.Genre</td>
+        
+        <td> <a asp-page="/MovieDetails" asp-route-id="@movie.Index">Details</a> </td>                       
+    </tr>
+  
+}
+    </tbody>
+</table>
+
+<p class="text-start">
+    <a class="btn btn-success" asp-page="/AddMovie">
+        Add Movie
+    </a>
+</p>
